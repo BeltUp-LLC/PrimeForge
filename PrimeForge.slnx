@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PrimeForge.Console/PrimeForge.Console.csproj" />
+  <Project Path="PrimeForge.Core/PrimeForge.Core.csproj" />
+  <Project Path="PrimeForge.Api/PrimeForge.Api.csproj" />
+</Solution>
