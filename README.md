@@ -5,8 +5,9 @@
 Built and maintained by **BeltUp LLC** — [beltup.net](https://beltup.net)
 
 The complete engine — including the fast segmented sieve and the CUDA kernel — is
-published here under the MIT license (owner relicensing ruling, 2026-07-12; see
-[RELEASE-REVIEW.md](RELEASE-REVIEW.md)).
+published here under the Apache License 2.0 (initially released under MIT on
+2026-07-12; relicensed to Apache 2.0 going forward — the MIT grant remains valid
+for that earlier snapshot; see [NOTICE](NOTICE)).
 
 ---
 
@@ -57,7 +58,6 @@ Digit-length distribution (sealed, verified to 10¹²):
 > hardcoded in `PrimeForge.Api/Program.cs`'s `/stats` endpoint (which currently reports
 > `elapsedSec = 504.49`, `primesPerSec = 74,534,209`, on a Ryzen 9 5950X, dated
 > 2026-06-28) — the two should be reconciled to a single verified run before publication.
-> See RELEASE-REVIEW.md.
 
 ### The CUDA experiment (and why the CPU won)
 
@@ -197,7 +197,10 @@ PrimeForge is free and open source. If you find it useful:
 
 ## License
 
-MIT License — see [LICENSE](LICENSE)
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE)
+
+Versions at and before commit `233f47b` (2026-07-12) were released under the
+MIT License; that grant remains valid for those versions.
 
 Copyright © 2026 BeltUp LLC
 
