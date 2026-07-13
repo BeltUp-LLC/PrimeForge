@@ -45,13 +45,20 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapGet("/stats", () => Results.Ok(new
 {
     verifiedAt    = "2026-07-12",
-    engine        = "SegmentedSieve / AMD Ryzen 9 5900XT / 12 workers",
+    engine        = "SegmentedSieve / 12 workers",
+    rig           = "AMD Ryzen 9 5900XT (16C/32T, 12 workers used), 32 GB RAM",
     ceiling       = 1_000_000_000_000UL,
     totalPrimes   = 37_607_912_018L,
     largestPrime  = 999_999_999_989UL,
-    elapsedSec    = 713.84,
-    primesPerSec  = 52_684_216L,
-    note          = "Corresponds to the verified run documented in README.md; throughput is sustained and includes disk I/O.",
+    // Two runs of the same workload on the same machine. The in-memory run isolates
+    // compute throughput; the on-disk run is the full end-to-end time including the
+    // ~36 GB gap-encoded write. The ~209 s difference is the disk-I/O cost.
+    runs          = new[]
+    {
+        new { mode = "in-memory", wroteToDisk = false, elapsedSec = 504.49, primesPerSec = 74_534_209L, outputMB =      0.0 },
+        new { mode = "on-disk",   wroteToDisk = true,  elapsedSec = 713.84, primesPerSec = 52_684_216L, outputMB = 36_042.2 },
+    },
+    note          = "Same machine (Ryzen 9 5900XT) and identical workload; the two runs differ only in whether the ~36 GB output was written to a consumer drive. See README.md.",
     digitCounts   = new[]
     {
         new { digits =  1, count =            4L },

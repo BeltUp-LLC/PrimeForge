@@ -37,8 +37,10 @@ This is the third part of a trilogy:
 |---|---|
 | Primes found (below 10¹²) | 37,607,912,018 — matches the documented value of π(10¹²) exactly (independent correctness check) |
 | Largest prime found | 999,999,999,989 (the largest prime below one trillion — also independently verifiable) |
-| Elapsed | 713.84 s (~11.9 minutes) |
-| Throughput | ~52,684,216 primes/sec sustained, including disk I/O |
+| Elapsed — end-to-end (writing 36 GB to disk) | 713.84 s (~11.9 minutes) |
+| Elapsed — in-memory (no disk write) | 504.49 s (~8.4 minutes) |
+| Throughput — end-to-end | ~52,684,216 primes/sec, including disk I/O |
+| Throughput — in-memory | ~74,534,209 primes/sec, compute only |
 | Output written | 36,042.2 MB (binary format) |
 | Engine | segmented sieve, 12 workers, cap not reached |
 | Rig | AMD Ryzen 9 5900XT, 16 cores @ 3.50 GHz base (run used 12 of 16 cores), 32 GB RAM, output written to a secondary consumer multi-TB drive |
@@ -52,11 +54,13 @@ Digit-length distribution (sealed, verified to 10¹²):
 | 12 | 33,489,857,205 |
 | **Total** | **37,607,912,018** |
 
-> **Note on this table:** these figures were supplied as owner-verified terminal output
-> and are reproduced here as given; they were not independently re-run as part of this
-> documentation pass. The `/stats` endpoint in `PrimeForge.Api/Program.cs` reports this
-> same verified run (5900XT, 713.84 s), so the API and this README now agree on a single
-> reference run.
+> **Note on this table:** the two elapsed/throughput figures are the *same workload on the
+> same machine* (Ryzen 9 5900XT), differing only in whether the ~36 GB gap-encoded output
+> was written to disk. The in-memory run (504.49 s) isolates raw compute throughput; the
+> end-to-end run (713.84 s) includes writing the full file to a consumer drive — the
+> ~209 s difference is the disk-I/O cost. These figures were supplied as owner-verified
+> terminal output and reproduced as given; they were not independently re-run as part of
+> this documentation pass. The `/stats` API endpoint reports both runs.
 
 ### The CUDA experiment (and why the CPU won)
 
