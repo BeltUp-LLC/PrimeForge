@@ -1,5 +1,5 @@
-﻿// Copyright (c) 2026 BeltUp LLC
-// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BeltUp LLC
+// SPDX-License-Identifier: Apache-2.0
 
 #pragma once
 #include <stdint.h>
