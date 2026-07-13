@@ -52,12 +52,11 @@ Digit-length distribution (sealed, verified to 10¹²):
 | 12 | 33,489,857,205 |
 | **Total** | **37,607,912,018** |
 
-> **Note on this table:** these figures were supplied to this release-prep pass as
-> owner-verified terminal output and are reproduced here as given. They were not
-> independently re-run as part of this pass, and they differ from the run description
-> hardcoded in `PrimeForge.Api/Program.cs`'s `/stats` endpoint (which currently reports
-> `elapsedSec = 504.49`, `primesPerSec = 74,534,209`, on a Ryzen 9 5950X, dated
-> 2026-06-28) — the two should be reconciled to a single verified run before publication.
+> **Note on this table:** these figures were supplied as owner-verified terminal output
+> and are reproduced here as given; they were not independently re-run as part of this
+> documentation pass. The `/stats` endpoint in `PrimeForge.Api/Program.cs` reports this
+> same verified run (5900XT, 713.84 s), so the API and this README now agree on a single
+> reference run.
 
 ### The CUDA experiment (and why the CPU won)
 

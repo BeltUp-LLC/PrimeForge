@@ -44,13 +44,14 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 // ── Verified stats from the π(10¹²) run ─────────────────────────────
 app.MapGet("/stats", () => Results.Ok(new
 {
-    verifiedAt    = "2026-06-28",
-    engine        = "SegmentedSieve / Ryzen 9 5950X / 12 workers",
+    verifiedAt    = "2026-07-12",
+    engine        = "SegmentedSieve / AMD Ryzen 9 5900XT / 12 workers",
     ceiling       = 1_000_000_000_000UL,
     totalPrimes   = 37_607_912_018L,
     largestPrime  = 999_999_999_989UL,
-    elapsedSec    = 504.49,
-    primesPerSec  = 74_534_209L,
+    elapsedSec    = 713.84,
+    primesPerSec  = 52_684_216L,
+    note          = "Corresponds to the verified run documented in README.md; throughput is sustained and includes disk I/O.",
     digitCounts   = new[]
     {
         new { digits =  1, count =            4L },
